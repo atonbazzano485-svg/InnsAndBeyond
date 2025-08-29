@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="InnsAndBeyond - Your key to a perfect British stay. Discover the best pub inns and hotels for an authentic UK travel experience.">
+  <title>InnsAndBeyond - Your Key to a Perfect British Stay</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+Pro:wght@300;400;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Source Sans Pro', sans-serif;
+      background: linear-gradient(180deg, #f8f1e9 0%, #e6d9c6 100%);
+      color: #3a2a1c;
+      scroll-behavior: smooth;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(90deg, #2e1f14 0%, #3a2a1c 100%);
+      padding: 1.25rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-container h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #f8e1c9;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: #f8e1c9;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 400;
+      padding: 0.5rem 1rem;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #d4a373;
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: #f8e1c9;
+      cursor: pointer;
+    }
+
+    .menu-toggle svg {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 4.5rem;
+        left: 0;
+        width: 100%;
+        background: #2e1f14;
+        padding: 1.5rem;
+        flex-direction: column;
+        align-items: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(180deg, #4a3728 0%, #3a2a1c 100%);
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);
+      z-index: 1;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 2;
+      background: rgba(42, 31, 20, 0.8);
+      padding: 3rem;
+      border-radius: 0.75rem;
+      animation: fadeIn 1.2s ease-in;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .header-content h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      color: #f8e1c9;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .header-content p {
+      font-size: 1.75rem;
+      font-style: italic;
+      color: #d4a373;
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #d4a373, #e6b57a);
+      color: #3a2a1c;
+      padding: 1rem 2rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .header-content {
+        padding: 2rem;
+      }
+
+      .header-content h1 {
+        font-size: 2.75rem;
+      }
+
+      .header-content p {
+        font-size: 1.25rem;
+      }
+    }
+
+    /* Blog Section */
+    .blog-section {
+      max-width: 896px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+      animation: slideUp 0.8s ease-out;
+    }
+
+    .blog-section h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #3a2a1c;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .blog-section p {
+      margin-bottom: 1.25rem;
+      font-size: 1.1rem;
+    }
+
+    .blog-section .meta-description {
+      color: #5a4636;
+      font-style: italic;
+      font-size: 1.15rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    .blog-section h3 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: #3a2a1c;
+      margin: 2.5rem 0 1.25rem;
+    }
+
+    .blog-section ul, .blog-section ol {
+      padding-left: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .blog-section ul li, .blog-section ol li {
+      margin-bottom: 0.75rem;
+      font-size: 1.1rem;
+    }
+
+    .inns-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .inn-card {
+      background: #fffef7;
+      padding: 2rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid #e6d9c6;
+    }
+
+    .inn-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .inn-card h4 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #3a2a1c;
+      margin-bottom: 0.75rem;
+    }
+
+    .inn-card p {
+      font-size: 1rem;
+      color: #4a3728;
+    }
+
+    .inn-card a {
+      display: inline-block;
+      margin-top: 1.25rem;
+    }
+
+    .blog-section a {
+      color: #d4a373;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .blog-section a:hover {
+      text-decoration: underline;
+      color: #c1905e;
+    }
+
+    /* Newsletter */
+    .newsletter {
+      background: linear-gradient(180deg, #4a3728 0%, #3a2a1c 100%);
+      color: #f8e1c9;
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+
+    .newsletter-content {
+      max-width: 896px;
+      margin: 0 auto;
+      animation: slideUp 0.8s ease-out;
+    }
+
+    .newsletter h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .newsletter p {
+      margin-bottom: 2rem;
+      font-size: 1.15rem;
+    }
+
+    .newsletter-form {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .newsletter-form input {
+      padding: 1rem;
+      width: 70%;
+      border: none;
+      border-top-left-radius: 0.5rem;
+      border-bottom-left-radius: 0.5rem;
+      font-size: 1rem;
+      color: #3a2a1c;
+      background: #fffef7;
+    }
+
+    .newsletter-form input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.3);
+    }
+
+    .newsletter-form button {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    .newsletter-message {
+      margin-top: 1.25rem;
+      font-size: 1rem;
+      color: #f8e1c9;
+    }
+
+    /* Footer */
+    footer {
+      background: #2e1f14;
+      color: #f8e1c9;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 896px;
+      margin: 0 auto;
+    }
+
+    .footer-content p {
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+    }
+
+    .footer-content a {
+      color: #d4a373;
+      text-decoration: none;
+    }
+
+    .footer-content a:hover {
+      text-decoration: underline;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(60px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <nav class="navbar">
+      <div class="nav-container">
+        <h1>InnsAndBeyond</h1>
+        <button class="menu-toggle" onclick="toggleMenu()">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" id="menu-icon-path" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="#home">Home</a>
+          <a href="#blog">Blog</a>
+          <a href="#newsletter">Newsletter</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <header id="home">
+      <div class="header-content">
+        <h1>InnsAndBeyond</h1>
+        <p>Your key to a perfect British stay</p>
+        <a href="#blog" class="btn-primary">Explore Our Guides</a>
+      </div>
+    </header>
+
+    <section id="blog" class="blog-section">
+      <h2>The Cosy Country Pub Inn: Your Perfect Base for a Cotswolds Adventure</h2>
+      <p class="meta-description">Dreaming of the Cotswolds? Discover why a traditional pub inn is the best place to stay for charm, character, and a perfect pint by the fire. Our guide tells you what to expect and how to choose the right one.</p>
+      
+      <p>Picture this: you’ve spent a day exploring the honey-coloured stone villages and rolling green hills of the Cotswolds. As the evening chill sets in, you don’t need to get back in the car. Your accommodation is right upstairs from a crackling fireplace, a fantastic menu of classic British food, and a well-stocked bar of local ales. This isn’t just a hotel; it’s the quintessential Cotswolds experience. This guide will show you why staying at a traditional pub inn is a brilliant choice and how to book the perfect one for your trip.</p>
+      
+      <h3>Why Choose a Pub Inn?</h3>
+      <ul>
+        <li><strong>Authentic Character:</strong> Forget generic hotel chains. These inns are often centuries old, full of low beams, stone floors, and history. You’re not just visiting the Cotswolds; you’re living in a piece of it.</li>
+        <li><strong>Unbeatable Atmosphere:</strong> The heart of a British village is its pub. By staying in one, you’re at the centre of local life. It’s warm, welcoming, and social.</li>
+        <li><strong>Food & Drink on Your Doorstep:</strong> The biggest perk? When you’re tired from a long walk, your dinner is a staircase away. No need to drive or book taxis.</li>
+        <li><strong>Often Great Value:</strong> Compared to larger luxury hotels, many pub inns offer fantastic value, especially with included breakfasts and package deals.</li>
+      </ul>
+
+      <h3>What to Look For (And What to Ask!)</h3>
+      <p>Not all pub inns are created equal. Here’s how to pick a gem:</p>
+      <ol>
+        <li><strong>Check the Noise Levels</strong><br />
+          <em>The Question to Ask:</em> "Are the rooms located directly above the bar? Is there a separate, quiet entrance for guests?"<br />
+          <em>Why it Matters:</em> A lively pub is fun, but you’ll want peace and quiet after 11 pm. The best inns have clever soundproofing or rooms set further back from the main bar area.</li>
+        <li><strong>Understand the Food Service</strong><br />
+          <em>The Question to Ask:</em> "What are your kitchen's hours? Do you serve food all day?"<br />
+          <em>Why it Matters:</em> If you’re arriving late on a Tuesday, you need to know if the kitchen will still be open. Some smaller pubs have limited serving hours, especially outside of peak season.</li>
+        <li><strong>Assess the Room Style</strong><br />
+          <em>The Tip:</em> Look closely at the photos on their website or booking platform. Do the rooms look modern and comfortable, or are they a little tired? Many pubs have beautifully renovated their rooms while keeping the historic bar area intact.</li>
+        <li><strong>Read the Reviews – Specifically</strong><br />
+          Don't just look at the score. Read reviews for keywords like "noisy," "quiet," "comfortable bed," "breakfast," and "water pressure." Guests will be brutally honest about the specific pros and cons of staying the night.</li>
+      </ol>
+
+      <h3>3 of Our Favourite Pub Inns in the Cotswolds</h3>
+      <div class="inns-grid">
+        <div class="inn-card">
+          <h4>The Bell Inn, Langford</h4>
+          <p>A stunning 18th-century inn with rooms that feel like a luxury boutique hotel. The food is exceptional, and the village setting is peaceful and picturesque.</p>
+          <p><strong>Ideal for:</strong> Foodies and couples looking for a romantic, high-end pub experience.</p>
+          <a href="#" class="btn-primary">Check Availability & Rates</a>
+        </div>
+        <div class="inn-card">
+          <h4>The King's Head Inn, Bledington</h4>
+          <p>This place has it all: a gorgeous village green setting, a babbling brook, and a fantastically cosy bar. The rooms are comfortable and full of charm.</p>
+          <p><strong>Ideal for:</strong> Classic Cotswolds charm and families.</p>
+          <a href="#" class="btn-primary">Check Availability & Rates</a>
+        </div>
+        <div class="inn-card">
+          <h4>The Wild Rabbit, Kingham</h4>
+          <p>A "modern inn" with sleek, minimalist rooms and award-winning organic food from the Daylesford estate.</p>
+          <p><strong>Ideal for:</strong> Those seeking a contemporary, luxurious retreat.</p>
+          <a href="#" class="btn-primary">Check Availability & Rates</a>
+        </div>
+      </div>
+
+      <h3>Final Tips for Booking Your Stay</h3>
+      <ul>
+        <li><strong>Book Early:</strong> These inns are popular and have limited rooms. They can sell out months in advance for weekends and summer.</li>
+        <li><strong>Consider a Mid-Week Break:</strong> You’ll often find better rates and a quieter atmosphere from Sunday to Thursday.</li>
+        <li><strong>Pack Lightly:</strong> Rooms in older buildings can be cozy, with limited space for huge suitcases.</li>
+        <li><strong>Ask About Walk Storage:</strong> If you’re hiking, a secure, dry place to leave muddy boots is a godsend.</li>
+      </ul>
+
+      <p>Choosing the right place to stay defines your trip. A great Cotswolds pub inn offers more than a bed; it offers an experience—one of warmth, history, and fantastic local flavour. We hope this guide helps you find your perfect home away from home.</p>
+      <p>Ready to explore more? Discover our curated guides to <a href="#blog">Hotels in the Scottish Highlands</a> or <a href="#blog">Best Coastal Stays in Cornwall</a>.</p>
+    </section>
+
+    <section id="newsletter" class="newsletter">
+      <div class="newsletter-content">
+        <h3>Join Our Travel Community</h3>
+        <p>Get exclusive tips, guides, and deals for your next British adventure.</p>
+        <div class="newsletter-form">
+          <input type="email" id="newsletter-email" placeholder="Enter your email" aria-label="Email for newsletter" />
+          <button onclick="handleNewsletterSubmit()" class="btn-primary">Subscribe</button>
+        </div>
+        <p id="newsletter-message" class="newsletter-message"></p>
+      </div>
+    </section>
+
+    <footer id="contact" class="footer">
+      <div class="footer-content">
+        <p>&copy; 2025 InnsAndBeyond. All rights reserved.</p>
+        <p>Follow us on <a href="#">X</a> | <a href="#">Instagram</a></p>
+        <p>Contact us: <a href="mailto:info@innsandbeyond.com">info@innsandbeyond.com</a></p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const navLinks = document.getElementById('nav-links');
+      const menuIconPath = document.getElementById('menu-icon-path');
+      navLinks.classList.toggle('open');
+      menuIconPath.setAttribute('d', navLinks.classList.contains('open') ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16m-7 6h7');
+    }
+
+    function handleNewsletterSubmit() {
+      const emailInput = document.getElementById('newsletter-email');
+      const messageElement = document.getElementById('newsletter-message');
+      const email = emailInput.value.trim();
+
+      if (email) {
+        console.log(`Subscribed with email: ${email}`);
+        messageElement.textContent = 'Thank you for subscribing!';
+        emailInput.value = '';
+        setTimeout(() => {
+          messageElement.textContent = '';
+        }, 3000);
+      } else {
+        messageElement.textContent = 'Please enter a valid email address.';
+      }
+    }
+  </script>
+</body>
+</html>
